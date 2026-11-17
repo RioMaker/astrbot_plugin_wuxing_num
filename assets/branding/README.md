@@ -1,8 +1,8 @@
 # 五行数字卦 Logo
 
-插件默认 Logo 位于仓库根目录 [logo.png](../../logo.png)，与 [logo-transparent.png](../../logo-transparent.png) 使用同一透明 PNG。原深墨底版本保存在 [logo-dark.png](../../logo-dark.png)。素材由内置 `image_gen` 生成，未使用 CLI/API 回退。
+插件默认 Logo 位于仓库根目录 [logo.png](../../logo.png)，由高分辨率 [logo-transparent.png](../../logo-transparent.png) 使用 LANCZOS 缩放至 256×256，再进行 PNG 无损压缩；保留 Alpha 透明通道。原深墨底版本保存在 [logo-dark.png](../../logo-dark.png)。原始素材由内置 `image_gen` 生成，未使用 CLI/API 回退。
 
-- 默认尺寸：1254 × 1254，RGBA PNG，背景透明；深墨底版为同尺寸 RGB PNG。
+- 默认尺寸：256 × 256，RGBA PNG，背景透明，文件 60,152 字节（约 60 KB），较原默认文件减少 94.3%；透明原图与深墨底版均保留 1254 × 1254。
 - 中心：金色「五」字，呼应五行与五个起卦数字。
 - 外环：从顶部顺时针为水、木、火、土、金，以水波、叶片、火焰、山岩、金属刃面表现相生顺序。
 - 风格：沿用现有卦图的深墨底与金色视觉，采用轮廓清楚的五色环形徽记。

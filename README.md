@@ -2,7 +2,7 @@
 
 <img src="logo.png" alt="五行数字卦 Logo" width="128" height="128">
 
-Logo 以金色「五」字与五行相生环为主题，默认使用[透明背景版 PNG](logo.png)，另保留[深墨底版](logo-dark.png)。设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
+Logo 以金色「五」字与五行相生环为主题，默认使用 [256×256 透明背景 PNG](logo.png)（约 60 KB），另保留[透明原图](logo-transparent.png)和[深墨底版](logo-dark.png)。设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
 
 ## v2.2.1 默认透明 Logo 与卦图标识
 
