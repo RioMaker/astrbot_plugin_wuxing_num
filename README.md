@@ -2,7 +2,7 @@
 
 <img src="logo.png" alt="五行数字卦 Logo" width="128" height="128">
 
-Logo 以金色「五」字与五行相生环为主题，沿用卦图的深墨金色风格。设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
+Logo 以金色「五」字与五行相生环为主题，沿用卦图的深墨金色风格。另提供 [透明背景版 PNG](logo-transparent.png)；设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
 
 ## v2.2.0 群与个人 Token 排行
 

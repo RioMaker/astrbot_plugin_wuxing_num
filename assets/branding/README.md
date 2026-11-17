@@ -21,3 +21,21 @@ Style/medium: meticulous graphic identity design, clean vector-like edges, stron
 Text (verbatim): “五” exactly once at the center. No other characters, numerals, labels, English, tagline or watermark.
 Constraints: one icon only, straight-on, centered and optically balanced, square 1:1 image. All five elemental colors visible but controlled and sophisticated. Preserve the dark ink / gold design family. No bagua trigrams, no yin-yang symbol, no pentagram, no zodiac, no outer compass ticks, no tiny decorative runes, no mountains background, no photorealistic materials, no 3D mockup, no sparkle particles, no strong glow, no lens flare.
 ```
+
+## 透明背景版本
+
+[logo-transparent.png](../../logo-transparent.png) 为 1254 × 1254 的 RGBA PNG，由内置 `image_gen` 以原始 [logo.png](../../logo.png) 为编辑目标生成，并启用 `transparent_background: true`。保留中心「五」字与五行环，背景及图形间的负空间使用 Alpha 透明度；深色背景原版继续保留。
+
+已验证 PNG 可解码、Alpha 范围为 0–255，外侧背景、环内空隙及「五」字镂空位置的采样 Alpha 为 0。目视核对中心文字、五个元素及顺序；未修改插件运行逻辑。
+
+### 透明版最终编辑提示词
+
+```text
+Use case: background-extraction.
+Asset type: transparent PNG variant of an existing plugin logo.
+Input image 1 is the exact edit target, the finished 五行数字卦 logo.
+Primary request: Remove ONLY the dark ink-navy background from the supplied logo and replace it with true alpha transparency. Preserve the central gold Chinese character “五” and the complete five-element ring exactly as designed.
+Invariants: Keep the same character shape and legibility, the same circular composition, relative sizes, original square framing and margins, all original silhouettes, curves, sharp points, internal color facets, subtle textures, colors and shading. Clockwise from the top the ring remains blue water, green wood, red fire, ochre earth, pale gold metal. This is a clean cutout of the existing artwork, not a redesign or restyling.
+Transparency requirements: All navy background areas outside the ring, between the five elements, between the ring and the central character, inside the negative-space opening of “五”, and within any open background cutouts must be genuinely transparent. Preserve colored darker facets that belong to the actual element artwork. Keep solid artwork opaque with clean antialiased edges; no dark navy fringe, no white fringe, no ghost shadow, no glow.
+Do not add a new background color, checkerboard pattern, border, badge, outline, text, decoration or watermark. Output just the unchanged gold “五” and five colored elements on a genuinely transparent background.
+```
