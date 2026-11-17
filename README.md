@@ -1,5 +1,9 @@
 # wuxing_num（五行数字卦图）
 
+<img src="logo.png" alt="五行数字卦 Logo" width="128" height="128">
+
+Logo 以金色「五」字与五行相生环为主题，沿用卦图的深墨金色风格。设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
+
 ## v2.2.0 群与个人 Token 排行
 
 调用排行增加各群、每个人的累计 Token，可切换按调用次数或 Token 消耗降序排列。按全部正式卦例汇总后分页，后台测试不参与；个人合并同平台各群与私聊用量。未知和旧版未记录用量单独标注，部分已知显示累计下限，不按 0 补齐。详见 [排行口径](docs/management.md)。
