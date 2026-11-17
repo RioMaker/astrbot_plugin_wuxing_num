@@ -2,7 +2,13 @@
 
 <img src="logo.png" alt="五行数字卦 Logo" width="128" height="128">
 
-Logo 以金色「五」字与五行相生环为主题，沿用卦图的深墨金色风格。另提供 [透明背景版 PNG](logo-transparent.png)；设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
+Logo 以金色「五」字与五行相生环为主题，默认使用[透明背景版 PNG](logo.png)，另保留[深墨底版](logo-dark.png)。设计说明与生成提示词见 [Logo 素材说明](assets/branding/README.md)。
+
+## v2.2.1 默认透明 Logo 与卦图标识
+
+默认插件头像切换为透明 PNG；卦图左上角新增同款 Logo，与英文标识并排显示。素材在本地加载并按透明度叠加，缺失或损坏时回退到原文字页眉。
+
+查看[新版卦图预览](docs/example_chart.png)、[完整对比图](docs/previews/logo_comparison.png)和[页眉放大对比](docs/previews/logo_header_comparison.png)。对比使用相同数字、问题和计算结果，变化仅在左上角标识区。
 
 ## v2.2.0 群与个人 Token 排行
 

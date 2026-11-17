@@ -23,6 +23,8 @@ WIDTH, HEIGHT = 1440, 1900
 BACKGROUND, INK, MUTED, BORDER = "#091219", "#F0EBDD", "#ABB5B8", "#30434B"
 GOLD = "#DCC49A"
 TITLE = "五行数字卦"
+LOGO_PATH = Path(__file__).resolve().parent / "logo.png"
+LOGO_SIZE = 128
 BACKGROUND_PATH = (
     Path(__file__).resolve().parent / "assets/backgrounds/ink_mountains_v1.png"
 )
@@ -86,6 +88,18 @@ class WuxingChartRenderer:
             self._icons = load_icons()
         except (OSError, ValueError):
             self._icons = {}
+        self._logo = self._load_logo()
+
+    @staticmethod
+    def _load_logo():
+        try:
+            with Image.open(LOGO_PATH) as source:
+                logo = source.convert("RGBA")
+            logo.thumbnail((LOGO_SIZE, LOGO_SIZE), Image.Resampling.LANCZOS)
+            return logo
+        except (OSError, ValueError):
+            # A missing brand asset must not prevent a valid chart from rendering.
+            return None
 
     def render(
         self,
@@ -149,7 +163,7 @@ class WuxingChartRenderer:
             extended.paste(tail, (0, HEIGHT))
             canvas = extended
         draw = ImageDraw.Draw(canvas)
-        self._header(draw, result, f)
+        self._header(canvas, draw, result, f)
         self._question(draw, question, matter_type, f, result.kernel_id)
         self._cycle(canvas, draw, result, meanings, f)
         soft_halo(
@@ -241,9 +255,19 @@ class WuxingChartRenderer:
             draw.polygon([*ridge, (WIDTH, 1450), (0, 1450)], fill=color)
         return light
 
-    def _header(self, draw, result, f):
-        draw.text((64, 62), "W U X I N G", font=f["tiny"], fill=MUTED, anchor="lt")
-        draw.line((64, 111, 252, 111), fill="#827A66", width=1)
+    def _header(self, canvas, draw, result, f):
+        brand_x = 64
+        if self._logo is not None:
+            position = (
+                64 + (LOGO_SIZE - self._logo.width) // 2,
+                28 + (LOGO_SIZE - self._logo.height) // 2,
+            )
+            canvas.paste(self._logo, position, self._logo)
+            brand_x += LOGO_SIZE + 16
+        draw.text(
+            (brand_x, 62), "W U X I N G", font=f["tiny"], fill=MUTED, anchor="lt"
+        )
+        draw.line((brand_x, 111, brand_x + 188, 111), fill="#827A66", width=1)
         draw.text((720, 92), TITLE, font=f["title"], fill=GOLD, anchor="mm")
         draw.text(
             (1376, 62),

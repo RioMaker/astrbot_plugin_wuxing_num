@@ -1,15 +1,15 @@
 # 五行数字卦 Logo
 
-插件 Logo 位于仓库根目录 [logo.png](../../logo.png)，由内置 `image_gen` 生成，未使用 CLI/API 回退。
+插件默认 Logo 位于仓库根目录 [logo.png](../../logo.png)，与 [logo-transparent.png](../../logo-transparent.png) 使用同一透明 PNG。原深墨底版本保存在 [logo-dark.png](../../logo-dark.png)。素材由内置 `image_gen` 生成，未使用 CLI/API 回退。
 
-- 尺寸：1254 × 1254，RGB PNG，深墨色不透明背景。
+- 默认尺寸：1254 × 1254，RGBA PNG，背景透明；深墨底版为同尺寸 RGB PNG。
 - 中心：金色「五」字，呼应五行与五个起卦数字。
 - 外环：从顶部顺时针为水、木、火、土、金，以水波、叶片、火焰、山岩、金属刃面表现相生顺序。
 - 风格：沿用现有卦图的深墨底与金色视觉，采用轮廓清楚的五色环形徽记。
-- 使用：作为插件头像；README 以 128 × 128 显示，原始图片完整保留。
-- 本文件记录生成来源与提示词；Logo 不参与起卦、判卦或卦图渲染。
+- 使用：作为默认插件头像；README 以 128 × 128 显示；卦图在左上角以 128 × 128 透明叠加。
+- 本文件记录生成来源与提示词；Logo 用于视觉标识，不参与起卦和判卦。
 
-## 最终生成提示词
+## 深墨底版生成提示词
 
 ```text
 Use case: logo-brand.
@@ -24,9 +24,9 @@ Constraints: one icon only, straight-on, centered and optically balanced, square
 
 ## 透明背景版本
 
-[logo-transparent.png](../../logo-transparent.png) 为 1254 × 1254 的 RGBA PNG，由内置 `image_gen` 以原始 [logo.png](../../logo.png) 为编辑目标生成，并启用 `transparent_background: true`。保留中心「五」字与五行环，背景及图形间的负空间使用 Alpha 透明度；深色背景原版继续保留。
+[logo-transparent.png](../../logo-transparent.png) 为 1254 × 1254 的 RGBA PNG，由内置 `image_gen` 以原始 [logo-dark.png](../../logo-dark.png) 为编辑目标生成，并启用 `transparent_background: true`。保留中心「五」字与五行环，背景及图形间的负空间使用 Alpha 透明度；深色背景原版继续保留。
 
-已验证 PNG 可解码、Alpha 范围为 0–255，外侧背景、环内空隙及「五」字镂空位置的采样 Alpha 为 0。目视核对中心文字、五个元素及顺序；未修改插件运行逻辑。
+已验证 PNG 可解码、Alpha 范围为 0–255，外侧背景、环内空隙及「五」字镂空位置的采样 Alpha 为 0。目视核对中心文字、五个元素及顺序。
 
 ### 透明版最终编辑提示词
 
@@ -39,3 +39,15 @@ Invariants: Keep the same character shape and legibility, the same circular comp
 Transparency requirements: All navy background areas outside the ring, between the five elements, between the ring and the central character, inside the negative-space opening of “五”, and within any open background cutouts must be genuinely transparent. Preserve colored darker facets that belong to the actual element artwork. Keep solid artwork opaque with clean antialiased edges; no dark navy fringe, no white fringe, no ghost shadow, no glow.
 Do not add a new background color, checkerboard pattern, border, badge, outline, text, decoration or watermark. Output just the unchanged gold “五” and five colored elements on a genuinely transparent background.
 ```
+
+## 卦图集成（v2.2.1）
+
+渲染器初始化时从插件根目录加载默认 `logo.png`，等比例缩放至 128 × 128 范围并保留透明度；绘图时放在页眉左上角，英文标识向右对齐。两种内核共用此页眉，含解卦正文的长图也使用相同布局。Logo 文件缺失或无法解码时，回退到原文字页眉，仍可正常出图。
+
+预览使用相同卦例 `13254`、根气木和问题「这次求职能成功吗？」；原版在修改渲染器前生成，整张图的像素差异仅位于左上角标识区域。图片由本地真实渲染器生成，未调用模型或发送群消息。
+
+- [新版完整卦图](../../docs/example_chart.png)
+- [含程序解卦正文的新版长图](../../docs/example_result.png)
+- [修改前完整卦图](../../docs/previews/logo_before.png)
+- [完整对比图：左原版，右新版](../../docs/previews/logo_comparison.png)
+- [页眉放大对比：上原版，下新版](../../docs/previews/logo_header_comparison.png)
