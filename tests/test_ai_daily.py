@@ -205,12 +205,18 @@ def test_missing_provider_requires_root_without_ai_charge(tmp_path, monkeypatch)
     asyncio.run(run())
 
 
-def test_failed_model_attempt_still_consumes_ai_allowance(tmp_path, monkeypatch):
-    context = _LlmContext(error=TimeoutError())
+@pytest.mark.parametrize(
+    ("error", "expected_message"),
+    [(RuntimeError(), "取根气失败"), (asyncio.TimeoutError(), "取根气超时")],
+)
+def test_failed_model_attempt_still_consumes_ai_allowance(
+    tmp_path, monkeypatch, error, expected_message
+):
+    context = _LlmContext(error=error)
     plugin, _ = make_plugin(tmp_path, monkeypatch, context=context)
 
     async def run():
-        assert "取根气失败" in await command(plugin)
+        assert expected_message in await command(plugin)
         assert "额度已用完" in await command(plugin)
         assert len(context.calls) == 1
         assert "本次未进行新的" in await agent(plugin)
