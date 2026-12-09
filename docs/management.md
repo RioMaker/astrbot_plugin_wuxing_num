@@ -1,6 +1,6 @@
 # 数字卦管理页面
 
-重载插件后，从 AstrBot WebUI 的插件详情打开“数字卦管理”。页面通过 AstrBot 官方 Bridge 和已登录的 Dashboard API 工作，不能直接双击 HTML 连接正式数据。支持 `AstrBotPluginView` 及旧的 `AstrBotPluginPage` 名称，页面位于兼容的 `pages/manage/` 目录。
+重载插件后，从 AstrBot WebUI 侧栏打开“五行数字卦”。页面通过 AstrBot 官方 Bridge 和已登录的 Dashboard API 工作，不能直接双击 HTML 连接正式数据。支持 `AstrBotPluginView` 及旧的 `AstrBotPluginPage` 名称，页面位于兼容的 `pages/manage/` 目录。
 
 ## 内核和测试
 
